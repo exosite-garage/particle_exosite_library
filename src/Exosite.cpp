@@ -38,12 +38,29 @@
 Exosite::Exosite(MQTT *client_ref)
 {
     client = client_ref;
+    cert = EXOSITE_ROOT_CA_RSA_2048_PEM; //default
+    client->setMaxPacketSize(5000);
+}
+
+Exosite::Exosite(MQTT *client_ref, const char *cert_pem)
+{
+    client = client_ref;
+    cert = cert_pem;
     client->setMaxPacketSize(5000);
 }
 
 Exosite::Exosite(MQTT *client_ref, char *token_ref)
 {
     client = client_ref;
+    cert = EXOSITE_ROOT_CA_RSA_2048_PEM; //default
+    client->setMaxPacketSize(5000);
+    strncpy(token, token_ref, 41);
+}
+
+Exosite::Exosite(MQTT *client_ref, char *token_ref, const char *cert_pem)
+{
+    client = client_ref;
+    cert = cert_pem;
     client->setMaxPacketSize(5000);
     strncpy(token, token_ref, 41);
 }
@@ -55,7 +72,7 @@ Exosite::Exosite(MQTT *client_ref, char *token_ref)
 *=============================================================================*/
 bool Exosite::provision(const char *topic) {
     // Ensure TLS enabled for the MQTT-TLS client - required for communicating with Exosite
-    client->enableTls(DIGICERT_GLOBAL_ROOT_CA_PEM, sizeof(DIGICERT_GLOBAL_ROOT_CA_PEM));
+    client->enableTls(cert, strlen(cert) + 1);
 
     timeout_time = 0;
     time_now = 0;
@@ -109,7 +126,7 @@ bool Exosite::provision(const char *topic) {
 *=============================================================================*/
 bool Exosite::connect() {
     // Ensure TLS enabled for the MQTT-TLS client - required for communicating with Exosite
-    client->enableTls(DIGICERT_GLOBAL_ROOT_CA_PEM, sizeof(DIGICERT_GLOBAL_ROOT_CA_PEM));
+    client->enableTls(cert, strlen(cert) + 1);
 
     if (!client->isConnected()) {
         Serial.print(F("No existing connection - opening one... "));
@@ -184,6 +201,8 @@ void Exosite::checkForMessage() {
 *
 *  Utility Procedures
 *
+*~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~*/
+
 /*==============================================================================
 *  saveNVCIK
 *
