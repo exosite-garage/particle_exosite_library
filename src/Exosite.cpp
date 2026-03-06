@@ -2,7 +2,7 @@
 //
 // exosite.cpp - Prototypes for the Exosite Cloud API
 //
-// Copyright (c) 2015 Exosite LLC.    All rights reserved.
+// Copyright (c) 2026 Exosite LLC.    All rights reserved.
 //
 // Redistribution and use in source and binary forms, with or without
 // modification, are permitted provided that the following conditions are met:
