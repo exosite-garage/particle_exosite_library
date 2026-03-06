@@ -34,13 +34,14 @@ void callback(char *topic, byte *payload, unsigned int length);
 void split_topic(char *topic, String &context, String &endpoint);
 const char * deviceConfigExoSense();
 
-// Modify the host value based on your specific IoT Connector in the Exosite cloud
-#define host "a1y9xqdkuy1vk0000"
-char* domain = host".m2.exosite.io";
+// 
+// IMPORTANT: Modify the host value based on your specific IoT Connector in the Exosite cloud
+//
+char fqdn[] = "<FQDN_HERE>"; // IMPORTANT REPLACE WITH YOUR FQDN  (e.g. fffffzqb96sow0000.m2.exosite.io)
 
 // Create MQTT-TLS client and use with the Exosite library
-MQTT client(domain, 8883, callback);
-Exosite exosite(&client);
+MQTT client(fqdn, 8883, callback);
+Exosite exosite(&client, EXOSITE_ROOT_CA_RSA_2048_PEM);
 
 // To hold MAC Address (DeviceID)
 byte macData[6];
